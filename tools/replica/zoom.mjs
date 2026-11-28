@@ -1,0 +1,14 @@
+import { createRequire } from 'node:module';
+const require = createRequire('C:/Users/Admin/Documents/deepseek-harness/default-workspace/kimi-image-tools/package.json');
+const sharp = require('sharp');
+const [inFile, outFile, l, t, w, h, scale = '1'] = process.argv.slice(2);
+const img = sharp(inFile).extract({ left: +l, top: +t, width: +w, height: +h }).resize(Math.round(+w * +scale), Math.round(+h * +scale), { kernel: 'nearest' });
+const buf = await img.png().toBuffer();
+const W = Math.round(+w * +scale), H = Math.round(+h * +scale), step = 32 * +scale;
+let svg = `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">`;
+for (let x = 0; x < W; x += step) svg += `<line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke="#fff" stroke-opacity="0.35" stroke-width="1"/>`;
+for (let y = 0; y < H; y += step) svg += `<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="#fff" stroke-opacity="0.35" stroke-width="1"/>`;
+for (let x = 0; x < W; x += step * 2) for (let y = 0; y < H; y += step * 2) svg += `<text x="${x + 3}" y="${y + 16}" font-family="Consolas" font-size="15" fill="#ffd" stroke="#000" stroke-width="2" paint-order="stroke">${+l + Math.round(x / +scale)},${+t + Math.round(y / +scale)}</text>`;
+svg += '</svg>';
+await sharp({ create: { width: W, height: H, channels: 4, background: '#555' } }).composite([{ input: buf }, { input: Buffer.from(svg) }]).png().toFile(outFile);
+console.log(JSON.stringify({ outFile, W, H }));

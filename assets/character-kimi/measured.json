@@ -1,0 +1,130 @@
+{
+  "f_bust": {
+    "size": [
+      1086,
+      1448
+    ],
+    "figure": [
+      0,
+      32,
+      1086,
+      1416
+    ],
+    "headTop": 32,
+    "headWidth": 624,
+    "headCenterX": 563,
+    "headBandY": 259
+  },
+  "f_profile": {
+    "size": [
+      1086,
+      1448
+    ],
+    "figure": [
+      62,
+      57,
+      976,
+      1391
+    ],
+    "headTop": 57,
+    "headWidth": 363,
+    "headCenterX": 501,
+    "headBandY": 280
+  },
+  "f_reach": {
+    "size": [
+      1086,
+      1448
+    ],
+    "figure": [
+      0,
+      25,
+      1086,
+      1423
+    ],
+    "headTop": 25,
+    "headWidth": 563,
+    "headCenterX": 594,
+    "headBandY": 238
+  },
+  "f_eye": {
+    "size": [
+      1254,
+      1254
+    ],
+    "figure": [
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "headTop": 0,
+    "headWidth": 1254,
+    "headCenterX": 627,
+    "headBandY": 50
+  },
+  "boy_bust": {
+    "size": [
+      1086,
+      1448
+    ],
+    "figure": [
+      0,
+      56,
+      1086,
+      1392
+    ],
+    "headTop": 56,
+    "headWidth": 586,
+    "headCenterX": 544,
+    "headBandY": 279
+  },
+  "man_bust": {
+    "size": [
+      1086,
+      1448
+    ],
+    "figure": [
+      0,
+      56,
+      1086,
+      1392
+    ],
+    "headTop": 56,
+    "headWidth": 501,
+    "headCenterX": 600,
+    "headBandY": 279
+  },
+  "cat_bust": {
+    "size": [
+      1086,
+      1448
+    ],
+    "figure": [
+      0,
+      58,
+      1086,
+      1390
+    ],
+    "headTop": 58,
+    "headWidth": 656,
+    "headCenterX": 565,
+    "headBandY": 141
+  },
+  "cat_paws": {
+    "size": [
+      1086,
+      1448
+    ],
+    "figure": [
+      16,
+      29,
+      1062,
+      1419
+    ],
+    "headTop": 29,
+    "headWidth": 355,
+    "headCenterX": 577,
+    "headBandY": 242
+  }
+}

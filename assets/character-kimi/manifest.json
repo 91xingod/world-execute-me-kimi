@@ -1,0 +1,210 @@
+{
+  "generated": "2026-11-28T09:58:36.482Z",
+  "inks": {
+    "cream": "#F4F0E6",
+    "blue": "#007CFF",
+    "black": "#101820"
+  },
+  "assets": {
+    "f_bust": {
+      "source": "..\\kimi-generated\\01-neutral-magenta-final\\01_neutral_cutout.png",
+      "crop": [
+        388,
+        0,
+        1272,
+        1696
+      ],
+      "size": [
+        1086,
+        1448
+      ],
+      "flop": false,
+      "keyed": null,
+      "share": {
+        "cream": 0.707,
+        "blue": 0,
+        "black": 0,
+        "clear": 0.293
+      },
+      "placeholder": false,
+      "note": "01 neutral full colour, chest cut (engine splits the inks)"
+    },
+    "f_profile": {
+      "source": "..\\kimi-generated\\replica-3ink\\f_profile_3ink_v2.png",
+      "crop": null,
+      "size": [
+        1086,
+        1448
+      ],
+      "flop": false,
+      "keyed": 0.422,
+      "share": {
+        "cream": 0.103,
+        "blue": 0.251,
+        "black": 0.227,
+        "clear": 0.418
+      },
+      "placeholder": false,
+      "note": "bowed left-facing 3-ink Kimi side profile (white + enclosed hair gaps keyed)"
+    },
+    "f_reach": {
+      "source": "..\\kimi-generated\\replica-3ink\\01_3ink_v4_recolor.png",
+      "crop": null,
+      "size": [
+        1086,
+        1448
+      ],
+      "flop": false,
+      "keyed": 0.315,
+      "share": {
+        "cream": 0.191,
+        "blue": 0.233,
+        "black": 0.261,
+        "clear": 0.314
+      },
+      "placeholder": false,
+      "note": "3ink v4 recolor, face + open palm, white keyed (including enclosed hair gaps)"
+    },
+    "f_eye": {
+      "source": "..\\kimi-generated\\replica-3ink\\07_eye_3ink_v1.png",
+      "crop": null,
+      "size": [
+        1254,
+        1254
+      ],
+      "flop": false,
+      "keyed": null,
+      "share": {
+        "cream": 0.752,
+        "blue": 0.206,
+        "black": 0.042,
+        "clear": 0
+      },
+      "placeholder": false,
+      "note": "single eye, face fills the frame"
+    },
+    "f_eye_climax": {
+      "source": "..\\kimi-generated\\replica-3ink\\07_eye_3ink_v2.png",
+      "crop": null,
+      "size": [
+        1920,
+        1080
+      ],
+      "flop": false,
+      "keyed": null,
+      "share": {
+        "cream": 0.097,
+        "blue": 0.605,
+        "black": 0.298,
+        "clear": 0
+      },
+      "placeholder": false,
+      "note": "Kimi 3-ink close-up eye for cx-eye climax"
+    },
+    "f_bust_proof": {
+      "source": "..\\kimi-generated\\replica-3ink\\f_bust_proof_v1.png",
+      "crop": null,
+      "size": [
+        1086,
+        1448
+      ],
+      "flop": false,
+      "keyed": 0.322,
+      "share": {
+        "cream": 0.18,
+        "blue": 0.224,
+        "black": 0.275,
+        "clear": 0.321
+      },
+      "placeholder": false,
+      "note": "two-ink proof: violet hair, black void face (for the god/proof shot)"
+    },
+    "boy_bust": {
+      "source": "..\\kimi-generated\\replica-3ink\\boy_bust_v2.png",
+      "crop": null,
+      "size": [
+        1086,
+        1448
+      ],
+      "flop": false,
+      "keyed": 0.388,
+      "share": {
+        "cream": 0.613,
+        "blue": 0,
+        "black": 0,
+        "clear": 0.387
+      },
+      "placeholder": false,
+      "note": "boy variant: short cream hair, blazer (keyed only: the engine splits the tones, pre-quantising flattened the hair)"
+    },
+    "man_bust": {
+      "source": "..\\kimi-generated\\replica-3ink\\man_bust_3ink_v1.png",
+      "crop": [
+        124,
+        0,
+        1382,
+        1843
+      ],
+      "size": [
+        1086,
+        1448
+      ],
+      "flop": false,
+      "keyed": 0.342,
+      "share": {
+        "cream": 0.659,
+        "blue": 0,
+        "black": 0,
+        "clear": 0.341
+      },
+      "placeholder": false,
+      "note": "man variant: short cream hair, broad shoulders (keyed only)"
+    },
+    "cat_bust": {
+      "source": "..\\kimi-generated\\08-cat\\08_cat_transparent.png",
+      "crop": [
+        673,
+        0,
+        675,
+        900
+      ],
+      "size": [
+        1086,
+        1448
+      ],
+      "flop": false,
+      "keyed": null,
+      "share": {
+        "cream": 0.711,
+        "blue": 0,
+        "black": 0,
+        "clear": 0.289
+      },
+      "placeholder": false,
+      "note": "08 cat full colour, ears + head"
+    },
+    "cat_paws": {
+      "source": "..\\kimi-generated\\08-cat\\08_cat_transparent.png",
+      "crop": [
+        350,
+        0,
+        1350,
+        1800
+      ],
+      "size": [
+        1086,
+        1448
+      ],
+      "flop": false,
+      "keyed": null,
+      "share": {
+        "cream": 0.613,
+        "blue": 0,
+        "black": 0,
+        "clear": 0.387
+      },
+      "placeholder": false,
+      "note": "08 cat full colour, paws + tail"
+    }
+  }
+}

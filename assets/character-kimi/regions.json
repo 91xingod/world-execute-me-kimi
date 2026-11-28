@@ -1,0 +1,370 @@
+{
+  "_doc": "Kimi replica regions. NOT copied from the original Claude regions.json: every box here is measured on the rebuilt 1086x1448 / 1254x1254 ink frames in this folder (tools/replica/measure.mjs + the labelled grids in tools/replica/README.md). Frame space = the asset's own pixels, which is what art.region() returns and what every scene in this film assumes. A 4-number array is [x, y, w, h]; a 3-number array is a circle [cx, cy, r]; a 2-number array is a point [x, y].",
+  "f_bust": {
+    "alpha": true,
+    "size": [
+      1086,
+      1448
+    ],
+    "cut": [],
+    "source": "01-neutral-magenta-final/01_neutral_cutout.png, crop 388,0,1272,1696",
+    "chin": [
+      553,
+      625
+    ],
+    "face": [
+      370,
+      380,
+      340,
+      250
+    ],
+    "flower": [
+      810,
+      255,
+      55
+    ],
+    "brooch": [
+      553,
+      855,
+      34
+    ],
+    "figure": [
+      0,
+      32,
+      1086,
+      1416
+    ],
+    "crops": {
+      "avatar": [
+        270,
+        20,
+        560,
+        560
+      ],
+      "bust": [
+        0,
+        0,
+        1086,
+        1200
+      ]
+    },
+    "notes": "Her neutral front bust: white hair, navy cloak, K bow. Hair is cut by the left and right canvas edges (figure x 0..1085); the frame ends at the chest, below the ribbon. Head height 41 % of the frame, like the original bust (42 %)."
+  },
+  "f_profile": {
+    "alpha": true,
+    "size": [
+      1086,
+      1448
+    ],
+    "cut": [],
+    "source": "06-back/06_back_transparent.png, crop 0,0,1024,1365",
+    "neck": [
+      501,
+      620
+    ],
+    "figure": [
+      62,
+      57,
+      976,
+      1391
+    ],
+    "crops": {
+      "avatar": [
+        180,
+        60,
+        620,
+        620
+      ]
+    },
+    "notes": "06 is a full back view, not the original's bowed profile, so this is the 'head down, seen from behind' stand-in: no face, shoulders turned away. Composition, not registration, is what must be re-checked per shot."
+  },
+  "f_reach": {
+    "alpha": true,
+    "size": [
+      1086,
+      1448
+    ],
+    "cut": [
+      "bottom"
+    ],
+    "source": "kimi-generated/replica-3ink/01_3ink_v4_recolor.png (bl image edit of 01_3ink_v2_pose: same character, hair recoloured to blue, shadows to near-black), white background keyed at import, no crop",
+    "chin": [
+      585,
+      575
+    ],
+    "eye": [
+      640,
+      400
+    ],
+    "mouth": [
+      585,
+      520
+    ],
+    "face": [
+      420,
+      300,
+      300,
+      320
+    ],
+    "flower": [
+      790,
+      210,
+      55
+    ],
+    "palm": [
+      190,
+      1150
+    ],
+    "hand": [
+      40,
+      1030,
+      400,
+      280
+    ],
+    "chestHand": [
+      810,
+      760
+    ],
+    "figure": [
+      0,
+      25,
+      1086,
+      1423
+    ],
+    "crops": {
+      "avatar": [
+        300,
+        30,
+        560,
+        560
+      ],
+      "band": [
+        0,
+        1000,
+        1086,
+        448
+      ]
+    },
+    "notes": "She reaches toward the viewer at the LOWER LEFT (as the original f_reach does, so this pose finally matches the original's picture-card composition); the other hand is at the collar bow. `palm` is the centre of the open hand, where the user's heart lands. Fingers come close to the left edge but stay inside; the frame cuts her at the waist, below the bodice, so its lower edge must lie on a frame or panel edge."
+  },
+  "f_eye": {
+    "alpha": true,
+    "size": [
+      1254,
+      1254
+    ],
+    "cut": [
+      "top",
+      "bottom",
+      "left",
+      "right"
+    ],
+    "source": "kimi-generated/replica-3ink/07_eye_3ink_v1.png (single-eye extreme close-up, bl image edit of 07), no crop, no key (the white is her skin, not background)",
+    "eye": [
+      600,
+      555
+    ],
+    "chin": [
+      640,
+      1200
+    ],
+    "figure": [
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "crops": {},
+    "notes": "ONE eye, extreme close-up, face fills the frame edge to edge (the original has a single eye too). ALWAYS drawn mirrored (flip: true), and from the last shout on at the fixed registration in src/scenes/shared.js -> EYE: with this asset the open eye lands at screen [914, 802], so EYE.eye was set to that. Full-bleed only: every edge of this frame is a crop."
+  },
+  "boy_bust": {
+    "alpha": true,
+    "size": [
+      1086,
+      1448
+    ],
+    "cut": [],
+    "register": [
+      0.90,
+      63,
+      32
+    ],
+    "source": "kimi-generated/replica-3ink/boy_bust_v2.png (male Kimi v2: silver-white short hair, midnight-navy blazer, K tie pin, crescent-triangle lapel pin), white background keyed at import",
+    "chin": [
+      544,
+      725
+    ],
+    "face": [
+      360,
+      380,
+      368,
+      345
+    ],
+    "brooch": [
+      544,
+      895,
+      42
+    ],
+    "figure": [
+      0,
+      56,
+      1086,
+      1392
+    ],
+    "crops": {},
+    "notes": "Male Kimi v2 aligned to f_bust (eyes, crown, center X, and K pin). Unmistakably male short hair + tailored blazer while matching f_bust's exact palette and linework."
+  },
+  "man_bust": {
+    "alpha": true,
+    "size": [
+      1086,
+      1448
+    ],
+    "cut": [],
+    "register": [
+      1.0,
+      0,
+      0
+    ],
+    "source": "PLACEHOLDER: identical to f_bust (no Kimi man variant yet)",
+    "chin": [
+      553,
+      625
+    ],
+    "face": [
+      370,
+      380,
+      340,
+      250
+    ],
+    "brooch": [
+      553,
+      855,
+      34
+    ],
+    "figure": [
+      0,
+      32,
+      1086,
+      1416
+    ],
+    "crops": {},
+    "notes": "PLACEHOLDER, used only as a faint ghost in pre2-trance."
+  },
+  "cat_bust": {
+    "alpha": true,
+    "size": [
+      1086,
+      1448
+    ],
+    "cut": [],
+    "register": [
+      1.0,
+      0,
+      0
+    ],
+    "source": "08-cat/08_cat_transparent.png, crop 673,0,675,900",
+    "chin": [
+      556,
+      520
+    ],
+    "face": [
+      330,
+      250,
+      450,
+      320
+    ],
+    "ears": [
+      [
+        300,
+        120,
+        110,
+        160
+      ],
+      [
+        790,
+        120,
+        110,
+        160
+      ]
+    ],
+    "figure": [
+      0,
+      58,
+      1086,
+      1390
+    ],
+    "crops": {},
+    "notes": "08 is a full seated cat figure; this crop takes the cat ears and head. `register` is left at 1:1 and MUST be measured against f_bust before the v2-cat shots (map §6)."
+  },
+  "cat_paws": {
+    "alpha": true,
+    "size": [
+      1086,
+      1448
+    ],
+    "cut": [],
+    "source": "08-cat/08_cat_transparent.png, crop 350,0,1350,1800",
+    "eyes": [
+      [
+        480,
+        250
+      ],
+      [
+        710,
+        250
+      ]
+    ],
+    "paws": [
+      [
+        205,
+        570
+      ],
+      [
+        700,
+        575
+      ]
+    ],
+    "tail": [
+      720,
+      900,
+      210,
+      340
+    ],
+    "figure": [
+      16,
+      29,
+      1062,
+      1419
+    ],
+    "crops": {},
+    "notes": "08 with both fists raised and the tail at the right. Not yet shot-tested."
+  },
+  "f_bust_proof": {
+    "alpha": true,
+    "size": [
+      1086,
+      1448
+    ],
+    "cut": [],
+    "source": "kimi-generated/replica-3ink/f_bust_proof_v1.png (bl image edit: violet hair, black void face, no features)",
+    "chin": [
+      553,
+      625
+    ],
+    "face": [
+      370,
+      380,
+      340,
+      250
+    ],
+    "figure": [
+      0,
+      32,
+      1086,
+      1416
+    ],
+    "crops": {},
+    "notes": "Only for the 'proof' shots (plates_verse2 plateProof): her face is a solid near-black shape with a thin cream chin line, and the hair is on her own ink. Dropping the cream plate then leaves exactly what the original's faceless bust left: coloured hair and a void where the face is."
+  }
+}
