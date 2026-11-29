@@ -2,9 +2,9 @@
 
 非官方二创同人作品 / Unofficial Fan MV by **xingod**
 
-![封面 / cover](docs/images/cover.jpg)
+[![封面 / cover](docs/images/cover.jpg)](https://www.bilibili.com/video/BV1de1LzPEvE)
 
-**[中文](#中文)**　|　**[English](#english)**　|　**[分镜表 / Storyboard](STORYBOARD.md)**　|　**[制作台账 / Handoff](docs/kimi/KIMI-MV-AGENT-HANDOFF.md)**　|　**[致谢与授权 / Credits](CREDITS.md)**
+**[▶ Bilibili 观看成片（2K 60fps）](https://www.bilibili.com/video/BV1de1LzPEvE)**　|　**[中文](#中文)**　|　**[English](#english)**　|　**[分镜表 / Storyboard](STORYBOARD.md)**　|　**[制作台账 / Handoff](docs/kimi/KIMI-MV-AGENT-HANDOFF.md)**　|　**[致谢与授权 / Credits](CREDITS.md)**
 
 > [!WARNING]
 > **闪光警告 / PHOTOSENSITIVITY WARNING**
@@ -108,4 +108,4 @@ npm run export:preview   # Export 1080p60 MP4 to out/world_execute_me_kimi_1080p
 node export/export.mjs --width 2560 --height 1440 --fps 60 --out out/world_execute_me_kimi_2k60.mp4
 ```
 
-Pre-rendered **2K 60fps** exports (clean master & Chinese-subtitled edition) are hosted under [Releases](../../releases). See [CREDITS.md](CREDITS.md) and [LICENSE](LICENSE) for full licensing, upstream MIT attribution, and AI disclosure.
+Watch the finished 2K 60fps video on **[Bilibili (BV1de1LzPEvE)](https://www.bilibili.com/video/BV1de1LzPEvE)**, or download pre-rendered **2K 60fps** exports (clean master & Chinese-subtitled edition) under [Releases](../../releases). See [CREDITS.md](CREDITS.md) and [LICENSE](LICENSE) for full licensing, upstream MIT attribution, and AI disclosure.
