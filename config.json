@@ -259,7 +259,7 @@
         "family": "Noto Sans TC",
         "pkg": "noto-sans-tc",
         "weight": 500,
-        "text": "中文本片含有閃爍畫面與強光，光敏感者請留意"
+        "text": " 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz.-/();中文注意：本片含高对比闪烁与强光，可能影响光敏感观众非官方同人二创作品（作者）月之暗面及无关。为商标；原曲词版权归《》所有开源仓库改自角色立绘由辅助生成画面聊天界面均代码实时绘制"
       },
       {
         "role": "memeSans",
@@ -306,7 +306,7 @@
       148.04,
       192.34
     ],
-    "warningLine": "本片含有閃爍畫面與強光，光敏感者請留意",
+    "warningLine": "注意：本片含高对比闪烁与强光，可能影响光敏感观众",
     "warningSeconds": 6.5
   },
   "reactive": {
@@ -347,7 +347,7 @@
     ],
     "x264": [
       "-preset",
-      "slow",
+      "medium",
       "-crf",
       "16",
       "-profile:v",

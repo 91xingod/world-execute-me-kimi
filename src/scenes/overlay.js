@@ -71,12 +71,17 @@ export function prerollShot(env) {
 
 export function overlayScene({ cfg, features }) {
   const T_OFF = features.barTime(112);          // the music stops here
-  const NOTE = [
-    // literal greys: by now the palette is `dead`, and this note must stay readable
-    ['Unofficial fan replica.  Not affiliated with Moonshot AI (Kimi), Mili, Nyankomint or the original author.', '#b8b6ae'],
-    ['Kimi is a trademark of Moonshot AI.  Music and lyrics: "world.execute(me);" by Mili.', '#7d7b73'],
-    ['Original MV: github.com/Nyankomintsu/world-execute-me-lyric-mv (MIT).  Rebuilt shot for shot.', '#7d7b73'],
-    ['Kimi character art is AI-generated.  Interface drawn in code.', '#7d7b73'],
+  const NOTE_ZH = [
+    ['非官方同人二创作品（作者：xingod），与月之暗面（Kimi）及 Mili 无关。', '#b8b6ae', 26, 500],
+    ['Kimi 为月之暗面商标；原曲与词曲版权归 Mili《world.execute(me);》所有。', '#7d7b73', 23, 500],
+    ['开源仓库：github.com/91xingod/world-execute-me-kimi（改自 world-execute-me-lyric-mv，MIT）。', '#7d7b73', 23, 500],
+    ['Kimi 角色立绘由 AI 辅助生成，画面与聊天界面均由代码实时绘制。', '#7d7b73', 23, 500],
+  ];
+  const NOTE_EN = [
+    ['Unofficial fan work by xingod.  Not affiliated with Moonshot AI (Kimi) or Mili.', '#9e9c95', 22, 500],
+    ['Kimi is a trademark of Moonshot AI.  Music and lyrics: "world.execute(me);" by Mili.', '#6f6d66', 20, 400],
+    ['Repository: github.com/91xingod/world-execute-me-kimi  (adapted from world-execute-me-lyric-mv, MIT).', '#6f6d66', 20, 400],
+    ['Kimi character art is AI-assisted.  Interface drawn in code.', '#6f6d66', 20, 400],
   ];
   return {
     id: 'overlay', overlay: true, z: 100, start: -1e9, end: 1e9,
@@ -89,7 +94,11 @@ export function overlayScene({ cfg, features }) {
         });
       }
       const a = prog(t, T_OFF + 1.6, T_OFF + 2.4) * (1 - prog(t, features.duration - 0.6, features.duration - 0.1));
-      if (a > 0) NOTE.forEach(([s, col], i) => ctx.text(s, 960, 502 + i * 46, { size: 26, color: col, alpha: a, align: 'center', weight: i ? 400 : 500 }));
+      if (a > 0) {
+        NOTE_ZH.forEach(([s, col, size, weight], i) => ctx.text(s, 960, 386 + i * 42, { size, font: 'tcSans', color: col, alpha: a, align: 'center', weight }));
+        ctx.line(740, 544, 1180, 544, { color: '#3a3935', width: 1.5, alpha: a });
+        NOTE_EN.forEach(([s, col, size, weight], i) => ctx.text(s, 960, 588 + i * 36, { size, color: col, alpha: a, align: 'center', weight }));
+      }
     },
   };
 }

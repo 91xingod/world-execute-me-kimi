@@ -23,15 +23,15 @@
 Mili《world.execute(me);》的 **娘化 Kimi（月之暗面 / Moonshot AI）** 主题歌词 MV 确定性渲染工程，基于开源 MIT 项目 [`Nyankomintsu/world-execute-me-lyric-mv`](https://github.com/Nyankomintsu/world-execute-me-lyric-mv) 的 14 段 87 镜节拍骨架与 Canvas 2D + WebGL2 渲染管线深度改编重构：
 
 - **主角与视觉体系**：全片角色立绘替换为自制 **娘化 Kimi** 资产（共 11 张，涵盖三墨丝网版画风与全彩立绘），主色板采用取自 Kimi 发色的 **紫灰体系**（`#9B94B8` / `#A79FC4`），状态语义（`off / on / warm / error / errWarm / ash / dead`）与米白用户视角完整保留。
-- **核心母题**：将品牌与思考符号替换为 **月相循环（月之暗面）**——包含空对话缓变月相、思考加载月相、画心曲线随进度从残月盈满至满月的笔尖月亮等。
-- **确定性逐帧渲染**：整片并非传统剪辑，每一帧完全由歌曲时间驱动，在浏览器（Canvas 2D + WebGL2）实时绘制，并可通过无头 Chromium / Edge + FFmpeg 精确导出 1080p60 / 4K60 成片。
+- **核心母题**：将品牌与思考符号全面替换为 **月相循环（月之暗面）**——包含空对话缓变月相、思考加载月相、高潮段 8 月相公转星盘光环，以及画心曲线随进度从残月盈满至满月的笔尖月亮。
+- **确定性逐帧渲染**：整片并非传统剪辑，每一帧完全由歌曲时间驱动，在浏览器（Canvas 2D + WebGL2）实时绘制，并可通过无头 Chromium / Edge + FFmpeg 精确导出 1080p60 / 2K60 / 4K60 成片。
 - **关键定制镜头**：
-  - `c1-happy`（`"what do you look like?"`）：三墨逐版印制后，在掌心爱心点亮瞬间触发第 4 遍亮光条无缝刷成全彩 Kimi；
+  - `c1-happy`（`"what do you look like?"`）：三墨逐版印制后，在掌心爱心点亮瞬间以掌心为圆心扩散双层柔光涟漪环，无缝染成全彩 Kimi；
   - `v2-proof`（`"ok, now be god"`）：按连通形状自然轮廓分组从四面八方飞入拼合；
-  - `cx-eye` / `cx-bust` / `cx-fall`：高潮段全幅三墨丝网版画特写与无脸剪影无限套娃坠落；
+  - `alone-eye` / `cx-eye` / `cx-bust` / `cx-fall`：中段冷灰阶眼神特写与高潮段全幅三墨丝网版画、月相星盘光环及无脸剪影无限套娃坠落跨段呼应；
   - `out-formula`：代数字心曲线的月亮笔尖随进度从细残月盈满至满月。
 
-详细资产台账与 19 项逐镜审美修改记录见 [docs/kimi/KIMI-MV-AGENT-HANDOFF.md](docs/kimi/KIMI-MV-AGENT-HANDOFF.md) 与 [REPLICA.md](REPLICA.md)。
+详细资产台账与 25 项逐镜审美修改记录见 [docs/kimi/KIMI-MV-AGENT-HANDOFF.md](docs/kimi/KIMI-MV-AGENT-HANDOFF.md) 与 [REPLICA.md](REPLICA.md)。
 
 ### 仓库结构
 
@@ -65,18 +65,19 @@ npm install
 # 2. 启动本地交互预览（http://localhost:5173/）
 npm run preview
 
-# 3. 导出 1080p60 全片到 out/world_execute_me_kimi_1080p60.mp4
+# 3. 导出 1080p60 或原生 2K 60fps 全片
 npm run export:preview
+node export/export.mjs --width 2560 --height 1440 --fps 60 --out out/world_execute_me_kimi_2k60.mp4
 
 # 4. 导出单段预览或静帧拼图
 node export/export.mjs --start 66.0 --end 71.0 --width 1280 --height 720 --fps 60 --out out/clip.mp4
 node export/export.mjs --sheet out/qa.png --times "68.5,163.0,174.8,187.2" --cols 2 --width 960 --height 540
 
 # 5. 安全防闪烁检测（需 Python + numpy + opencv/imageio）
-python tools/check_flash.py out/world_execute_me_kimi_1080p60.mp4
+python tools/check_flash.py out/world_execute_me_kimi_2k60.mp4
 ```
 
-完整 1080p60 渲染成片请前往本仓库 [Releases](../../releases) 下载。
+完整原生 **2K 60fps** 成片（裸片与硬烧中文字幕版）请前往本仓库 [Releases](../../releases) 下载。
 
 ### 致谢与声明
 
@@ -93,8 +94,8 @@ python tools/check_flash.py out/world_execute_me_kimi_1080p60.mp4
 An unofficial **Kimi (Moonshot AI)** fan-made lyric MV renderer for Mili's *world.execute(me);*, adapted and rebuilt by **xingod** from the MIT-licensed deterministic rendering codebase [`Nyankomintsu/world-execute-me-lyric-mv`](https://github.com/Nyankomintsu/world-execute-me-lyric-mv):
 
 - **Character & Palette**: Replaces all character silhouettes with 11 newly created Kimi illustrations (3-ink risograph plates + full-color artwork) and shifts the AI palette to Kimi's signature **lavender-grey** (`#9B94B8` / `#A79FC4`).
-- **Motif**: Replaces the original asterisk motif with **moon phases** (Moonshot / Dark Side of the Moon), including idle lunar cycles, moon-phase thinking indicators, and a waxing crescent-to-full-moon pen tracing the algebraic heart curve.
-- **Deterministic Renderer**: Every frame is computed purely from song time in Canvas 2D + WebGL2 and exported frame-by-frame via headless Chromium/Edge + FFmpeg.
+- **Motif**: Replaces all asterisk motifs with **moon phases** (Moonshot / Dark Side of the Moon), including idle lunar cycles, moon-phase thinking indicators, an 8-phase orbiting lunar astrolabe halo in the climax, and a waxing crescent-to-full-moon pen tracing the algebraic heart curve.
+- **Deterministic Renderer**: Every frame is computed purely from song time in Canvas 2D + WebGL2 and exported frame-by-frame via headless Chromium/Edge + FFmpeg (1080p60 / 2K60 / 4K60).
 
 ### Audio & Lyrics (Bring Your Own)
 
@@ -104,6 +105,7 @@ Neither the song audio nor lyric text is included in this repository (all rights
 npm install
 npm run preview          # Interactive preview at http://localhost:5173/
 npm run export:preview   # Export 1080p60 MP4 to out/world_execute_me_kimi_1080p60.mp4
+node export/export.mjs --width 2560 --height 1440 --fps 60 --out out/world_execute_me_kimi_2k60.mp4
 ```
 
-Pre-rendered 1080p60 exports are hosted under [Releases](../../releases). See [CREDITS.md](CREDITS.md) and [LICENSE](LICENSE) for full licensing, upstream MIT attribution, and AI disclosure.
+Pre-rendered **2K 60fps** exports (clean master & Chinese-subtitled edition) are hosted under [Releases](../../releases). See [CREDITS.md](CREDITS.md) and [LICENSE](LICENSE) for full licensing, upstream MIT attribution, and AI disclosure.

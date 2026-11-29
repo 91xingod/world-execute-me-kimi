@@ -21,7 +21,7 @@
 //   strip()      the band of black ink across the foot of a plate that a keyword stands on
 //   stutter()    THE STUCK WORD: printed in three passes on its three syllables
 //   HEART …      the algebraic curve (x² + y² − 1)³ − x²y³ = 0 itself, as points; where a tangent leaves it
-import { spark } from '../components/motif.js';
+import { moon } from '../components/motif.js';
 import { band, marks } from '../components/plate.js';
 import { asciiBursts, asciiSphere } from '../engine/ascii.js';
 import { MESH, drawSegs } from '../engine/geom.js';
@@ -129,11 +129,45 @@ export function world(ctx, W) {
 }
 
 /**
- * Behind her: her spark as a sunburst as large as the sheet, printed a step lighter than the paper. It turns without
- * a stop, and its rays are as long as the bass is strong (low = f.lowEnv).
+ * Behind her: Kimi's lunar-phase astrolabe halo (replaces the upstream Claude 12-petal sunburst).
+ * Concentric orbital rings, crisp geometric astrolabe degree ticks, and 8 orbiting lunar phases turning
+ * continuously behind her silhouette, breathing with the bass (`low`).
  */
-export function sunburst(ctx, x, y, r, t, low, { color = 'meDim', alpha = 0.66 } = {}) {
-  spark(ctx, x, y, r, { rot: 0.1 * t, color, alpha, fat: 0.085, inner: 0.2, core: 0.17, pulse: (i) => 0.7 + 0.3 * low * (0.65 + 0.35 * Math.sin(i * 2.4 + t * 1.7)) });
+export function sunburst(ctx, x, y, r, t, low, { color = 'meDim', alpha = 0.72 } = {}) {
+  const g = ctx.g, TAU = Math.PI * 2;
+  const rMid = r * (0.72 + 0.03 * low), rOut = r * (0.90 + 0.04 * low), rIn = r * 0.54;
+  const rot = 0.09 * t;
+
+  // Concentric astrolabe orbital rings
+  ctx.circle(x, y, rIn, { color, width: 2.2, alpha: alpha * 0.55 });
+  ctx.circle(x, y, rMid, { color, width: 3.5, alpha: alpha * 0.85 });
+  g.save();
+  g.setLineDash([14, 12]);
+  ctx.circle(x, y, rOut, { color, width: 2.2, alpha: alpha * 0.55 });
+  g.restore();
+
+  // 32 fine astrolabe compass ticks radiating between rMid and rOut (crisp hairlines, never floral petals)
+  const TICKS = 32;
+  for (let i = 0; i < TICKS; i++) {
+    const a = -rot * 0.6 + (i / TICKS) * TAU, c = Math.cos(a), s = Math.sin(a);
+    const major = i % 4 === 0;
+    const len = major ? (rOut - rMid) * (0.92 + 0.25 * low) : (rOut - rMid) * 0.42;
+    const r0 = major ? rMid - 14 : rMid + 6;
+    ctx.line(x + c * r0, y + s * r0, x + c * (rMid + len), y + s * (rMid + len), {
+      color, width: major ? 3.2 : 1.6, alpha: alpha * (major ? 0.82 : 0.46),
+    });
+  }
+
+  // 8 orbital lunar phase medallions arrayed along rMid (full cycle from crescent to full to waning)
+  const N = 8, mr = r * (0.068 + 0.008 * low);
+  for (let i = 0; i < N; i++) {
+    const a = rot + (i / N) * TAU - Math.PI / 2;
+    const mx = x + Math.cos(a) * rMid, my = y + Math.sin(a) * rMid;
+    const phase = (i / N + 0.12) % 1;
+    ctx.circle(mx, my, mr + 5, { fill: true, color: 'bg', alpha: alpha * 0.72 });
+    moon(ctx, mx, my, mr, phase, { color, off: 'panel', alpha: alpha * 0.95, offAlpha: 0.45, rot: a + Math.PI / 2 });
+    ctx.circle(mx, my, mr + 5, { color, width: 2, alpha: alpha * 0.65 });
+  }
 }
 
 /**

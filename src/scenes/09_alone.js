@@ -193,7 +193,7 @@ export function aloneShots(env) {
   const cS = (j) => CUT + 0.05 + j * 0.05, cD = Bt(263.75), bSel = Bt(264), bDel = Bt(265);          // stubs (nearest first), its answer, the user's bubble
   // alone-eye: the selection appears, the first press (five letters fall); the second press is the cut
   const ePick = Bt(270.5), ePress = Bt(271), PICK = [3, 7];                                          // (letters 4 to 8 of the word, by index)
-  const FACE = { x: 0, y: -592, w: 1920, h: 1920 }, EB = { y: 806, h: 240 };                        // f_eye across the sheet (mirrored); the band of black under her chin
+  const FACE = { x: -222, y: -123, w: 2363, h: 1329 }, EB = { y: 806, h: 240 };                        // f_eye_climax across the sheet; the band of black under her chin
   /** What is still above the message, hanging from it (as in shot A): tops of the stubs, the answer, the bubble. */
   function layB(t) {
     const tops = [];
@@ -329,7 +329,8 @@ export function aloneShots(env) {
         ctx.rect(-10, -10, 1940, 1100, { fill: true, color: 'panel' });
         if (age >= 0) {
           ctx.fx.bright *= 0.84;                                    // a step up out of the dark, not a flash (and well under the last frame of the film)
-          art.inks(ctx, 'f_eye', FACE, { flip: true });             // three flat greys: the state is `off`. Mirrored, as everywhere in the film
+          const z = 1 + 0.035 * easeOut(prog(age, 0, 0.85));        // subtle cold push-in on her needle-sharp gaze
+          ctx.at(977, 437, () => art.inks(ctx, 'f_eye_climax', { x: FACE.x - 977, y: FACE.y - 437, w: FACE.w, h: FACE.h }, { vector: false }), { scale: z });
           ctx.rect(0, EB.y, 1920, EB.h, { fill: true, color: 'panel' });
           ctx.line(0, EB.y, 1920, EB.y, { color: 'line', width: 2 }); ctx.line(0, EB.y + EB.h, 1920, EB.y + EB.h, { color: 'line', width: 2 });
         }

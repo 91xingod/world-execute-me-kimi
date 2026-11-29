@@ -104,7 +104,7 @@ export function skeleton(ctx, x, y, w, h, t, { alpha = 1, r = h / 2, seed = 0 } 
  * Sidebar. k = 0..1 load progress (rows arrive one after another); loaded = 0..1 cross-fade from
  * skeleton bars to real labels. items: conversation titles; active: index of the open one.
  */
-export function sidebar(ctx, L, { k = 1, loaded = 1, items = [], active = -1, t = 0, lit = 1, user = 'you', presence: pres = null, brand = 'Kimi' } = {}) {
+export function sidebar(ctx, L, { k = 1, loaded = 1, items = [], active = -1, t = 0, lit = 1, user = 'xingod', presence: pres = null, brand = 'Kimi' } = {}) {
   const s = L.side;
   if (s.w < 40 || k <= 0) return;
   ctx.clip(s, () => {

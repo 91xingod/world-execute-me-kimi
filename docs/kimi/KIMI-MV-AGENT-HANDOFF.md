@@ -13,7 +13,7 @@
 
 | 东西 | 状态 |
 | --- | --- |
-| `out/world_execute_me_kimi_1080p60.mp4` | **现行成片**（3:37，13,017 帧，556.5 MB，2026-11-28 已含下方 1–17 全部修改并通过 `check_flash.py`）。`part1/part2/half` 都是中途版本，已删，别拿它们当参考 |
+| `out/world_execute_me_kimi_1080p60.mp4` | **现行纯净母版**（3:37，13,017 帧，530.6 MB，2026-11-29 已含下方 1–23 全部修改并通过 `check_flash.py`）；另附高码率硬字幕版 `out/world_execute_me_kimi_1080p60_zhsub.mp4`（586.1 MB，CRF 15）与外挂字幕 `world_execute_me_kimi_zh.srt/.ass` |
 | `kimi-mv-replica/REPLICA.md` | 现行工程说明（改动清单、资产表、环境坑、月相一节） |
 | `kimi-mv-replica/IMAGE-SPECS.md` | 生图要求模板（三墨色值、禁止项、构图约束） |
 | `kimi-mv-replica/tools/replica/README.md` | 资产流水线 + "压不压三墨"的判据 |
@@ -75,13 +75,18 @@
 16. **`cx-bust`（`166.50s`）换用无脸版 `f_bust_proof`**：`12_chorusx.js:233` 改为 `f_bust_proof`（`vector: false`），让死循环代码真正滚在无脸黑面孔上，配合红紫错版与背后字符地球+日轮拉满庄严压迫感。
 17. **`f_profile` 替换为低头左侧脸三墨版画新图 `f_profile_3ink_v2`**：对齐原片侧脸情绪构图（低头面向左侧、刘海遮眼、荷叶边发带 + 月牙三角 K 蝴蝶结音符 + 长卷紫灰发 + 褶皱立领与胸口 K 徽章），同步升级 `left-offline`、`left-isolation`、`09_alone` 与 `12_outro`。
 18. **`cx-fall`（`173.88s`）嵌套窗口换用无脸版 `f_bust_proof`**：`plates_chorus.js` 的 `windowBox` 增加可选 `fig` 参数（默认仍为 `f_bust`，保持第一段副歌 `c1-kw4` 不变），`12_chorusx.js:180` 传入 `fig: 'f_bust_proof'`，让高潮坠落段的无限套娃窗口与前镜 `cx-bust` 保持一致的紫灰发+无脸黑面孔压迫感。
-19. **`c1-happy`（`"what do you look like?"`）增加第 4 遍刷色变全彩**：新增原位像素对齐全彩资产 `f_reach_color`（接入 `art.js → RAW_NAMES` 与 `build-character.mjs`）；`05_chorus.js` 在 `Bt(144) 紫 → Bt(145) 黑 → Bt(146) 米白` 之后，于 `Bt(147)` 用户点亮掌心爱心的同一拍触发第 4 遍亮光条从上到下将三墨版画刷成全彩 Kimi（保留 1.15 s 展示），并同步更新 `c1-trap` 中的聊天缩略图。
+19. **`c1-happy`（`"what do you look like?"`）增加第 4 遍掌心爱心涟漪扩散变全彩**：新增原位像素对齐全彩资产 `f_reach_color`（接入 `art.js → RAW_NAMES` 与 `build-character.mjs`）；`05_chorus.js` 在 `Bt(144) 紫 → Bt(145) 黑 → Bt(146) 米白` 机械三遍扫描之后，于 `Bt(147)` 用户点亮掌心爱心的同一拍以掌心为圆心扩散双层柔光涟漪环（0.36s），将三墨版画由掌心染活成全彩 Kimi，并同步更新 `c1-trap` 聊天缩略图。
+20. **侧栏左下角用户名为 `xingod`**：`src/components/chat.js:107` 将 `sidebar()` 默认 `user` 由 `'you'` 改为 `'xingod'`，同步更新全片所有带侧栏界面的头像首字母（`X`）与用户名显示。
+21. **片尾声明升级为中英双语并更新仓库地址为 `github.com/91xingod/world-execute-me-kimi`**：`src/scenes/overlay.js:74-100` 改为上简体中文 + 细分隔线 + 下英文对称居中排版（含 `xingod` 署名、本仓库地址与上游 MIT 改编致谢），并在 `config.json` `tcSans` 预加载全部中文字符。
+22. **片头 5 秒警告页改为简体中文并对齐英文语义**：`config.json` 中 `safety.warningLine` 与 `fonts.cjk → tcSans.text` 改为 `注意：本片含高对比闪烁与强光，可能影响光敏感观众`。
+23. **清除全片最后一处 Claude 菊花：`climax.js` `sunburst()` 改为 Kimi 月相星盘光环**：`src/scenes/climax.js:131-170` 移除 `spark()`，改绘三层同心星轨环 + 32 道星盘刻度 + 8 枚环绕公转的月相圆盘，同步升级 `cx-bust` 与 `cx-hand`。
+24. **`alone-eye`（`124.89s` `DISHEARTENED`）换用冷灰阶新版 `f_eye_climax`**：`src/scenes/09_alone.js:196,330-335` 替换旧版粗线条 `f_eye`，以 `off` 冷灰阶三墨渲染新版丝网版画 `f_eye_climax`（`vector: false` + 聚焦眼眸的微推镜头），与高潮 `cx-eye` 实现跨段画风统一与宿命伏笔呼应。
+25. **原生 2K 60fps 成片交付（裸片 + 硬烧中字版）**：`config.json` `export.x264` 预设由 `slow` 调整为 `medium`（保留 `crf 16`）；导出原生 `2560×1440 @ 60fps` 裸片 `out/world_execute_me_kimi_2k60.mp4`（838.65 MiB，32.1 Mbps，13,017 帧，`check_flash.py` PASS：general 2.5/3、red 0.0/3、pops: none），并以 `libx264 -preset fast -crf 15` 烧录中字版 `out/world_execute_me_kimi_2k60_zhsub.mp4`（967.57 MiB，37.1 Mbps）。
 
 ## 4. 未完清单
 
-**已知未改（有意为之或未定）**
+**已知未改（未定）**
 
-- `climax.js:136` 的 `sunburst()`——她背后那圈满屏"太阳"。用户明确说**保留**（配合神性高潮意象）。
 - `plates_chorus/love/pre2` 里当作"花饰"印出的星——未定。
 
 **下一步（用户会一个个提）**

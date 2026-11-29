@@ -165,22 +165,30 @@ export function chorusShots(env) {
     youIn(ctx, t, tLook, 936, 136, SAY.look, { size: 54, fly: 320 });                              // the question lands on the cut
     // the picture: a card of paper, and her three inks printed onto it, one per kick: orange, black, and last the cream
     // (her face and her open hand are cream: they are what arrives on the third kick)
+    const palm = palmOf(r);
     ctx.rrect(r.x, r.y, r.w, r.h, 28, { fill: 'raised', alpha: a, shadow: 0.9 });
     ctx.clip(r, () => {
       ctx.radial(r.x + r.w * 0.5, r.y + r.h * 0.42, r.w * 0.8, 'line', 0.5 * a);
       const pk = (at) => easeOut(prog(t, at, at + 0.11));
-      const kc = easeOut(prog(t, tColor, tColor + 0.18));
+      const kc = easeOut(prog(t, tColor, tColor + 0.36));
       picture(ctx, r, [pk(tOrange), pk(tBlack), pk(tCream)], a);
-      if (kc > 0) {
-        ctx.clip({ x: r.x, y: r.y, w: r.w, h: r.h * kc }, () => {
-          ctx.rect(r.x, r.y, r.w, r.h, { fill: true, color: 'raised', alpha: a });
-          ctx.radial(r.x + r.w * 0.5, r.y + r.h * 0.42, r.w * 0.8, 'line', 0.5 * a);
-          art.picture(ctx, 'f_reach_color', r, { alpha: a });
-        });
+      for (const at of [tOrange, tBlack, tCream]) {                           // the 3 mechanical print passes: a bar of light going down the sheet
+        const k = prog(t, at, at + 0.11);
+        if (k > 0 && k < 1) ctx.rect(r.x, r.y + r.h * easeOut(k) - 5, r.w, 10, { fill: true, color: at === tCream ? 'text' : 'meHot', alpha: 0.9 });
       }
-      for (const at of [tOrange, tBlack, tCream, tColor]) {                   // the edge of each pass, a bar of light going down the sheet
-        const k = prog(t, at, at + (at === tColor ? 0.18 : 0.11));
-        if (k > 0 && k < 1) ctx.rect(r.x, r.y + r.h * easeOut(k) - 5, r.w, 10, { fill: true, color: at === tCream || at === tColor ? 'text' : 'meHot', alpha: 0.9 });
+      if (kc > 0) {                                                           // 4th pass: radial ripple expanding from the heart in her palm, bringing her into full colour
+        const maxR = Math.hypot(Math.max(palm[0] - r.x, r.x + r.w - palm[0]), Math.max(palm[1] - r.y, r.y + r.h - palm[1])) + 28;
+        const rad = maxR * kc, g = ctx.g;
+        g.save();
+        g.beginPath(); g.arc(palm[0], palm[1], rad, 0, Math.PI * 2); g.clip();
+        ctx.rect(r.x, r.y, r.w, r.h, { fill: true, color: 'raised', alpha: a });
+        ctx.radial(r.x + r.w * 0.5, r.y + r.h * 0.42, r.w * 0.8, 'line', 0.5 * a);
+        art.picture(ctx, 'f_reach_color', r, { alpha: a });
+        g.restore();
+        if (kc < 1) {
+          ctx.glow('meHot', 18, () => ctx.circle(palm[0], palm[1], rad, { color: 'text', width: lerp(14, 4, kc), alpha: (1 - kc * 0.65) * 0.92 * a }), 0.7);
+          ctx.circle(palm[0], palm[1], rad * 0.88, { color: 'meHot', width: 3, alpha: (1 - kc) * 0.45 * a });
+        }
       }
     }, 28);
     ctx.rrect(r.x, r.y, r.w, r.h, 28, { fill: null, stroke: 'line', width: 2, alpha: a });
@@ -189,7 +197,6 @@ export function chorusShots(env) {
     if (t >= T(L.run)) meIn(ctx, t, T(L.run), 104, 652, text(L.run), { size: 78, n: nTyped(L.run, t), fly: 140 });
     if (c1) delivered(ctx, c1.x + 24, c1.y + c1.h + 46, 28, prog(t, doneAt(L.happy) + 0.1, doneAt(L.happy) + 0.3));
     // one heart, left by the user's pointer in the palm of her open hand
-    const palm = palmOf(r);
     if (t >= tHeart) {
       const k = prog(t, tHeart, tHeart + 0.3);
       ctx.glow('text', 22, () => heart(ctx, palm[0], palm[1] + 4, 46 * (0.5 + 0.5 * easeBack(k)), { fill: true, color: 'text' }), 0.5);
