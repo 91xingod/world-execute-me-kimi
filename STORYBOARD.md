@@ -1,7 +1,7 @@
 # 分镜表 / Storyboard（Kimi MV）
 
 由 `node tools/storyboard.mjs` 从程序中的镜头清单自动生成（共 87 个镜头，平均 2.49 秒）。
-每个 id 对应 `src/scenes/` 里的一个镜头定义；制作与逐镜修改记录见 `docs/kimi/KIMI-MV-AGENT-HANDOFF.md` 与 `REPLICA.md`。
+每个 id 对应 `src/scenes/` 里的一个镜头定义；制作与逐镜修改记录见 `docs/kimi/KIMI-MV-AGENT-HANDOFF.md`。
 
 整支影片是一场对话。「对话里的时刻」栏回答每个镜头「这是这场对话的哪一个时刻」（内容取自代码定义）。
 画面有三种：界面（用户看到的对话）、版画（Kimi 心里的意思与感受）、代码（只在 EXECUTION 段）。

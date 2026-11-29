@@ -4,7 +4,7 @@
 
 ![封面 / cover](docs/images/cover.jpg)
 
-**[中文](#中文)**　|　**[English](#english)**　|　**[分镜表 / Storyboard](STORYBOARD.md)**　|　**[制作归档 / Replica Notes](REPLICA.md)**　|　**[致谢与授权 / Credits](CREDITS.md)**
+**[中文](#中文)**　|　**[English](#english)**　|　**[分镜表 / Storyboard](STORYBOARD.md)**　|　**[制作台账 / Handoff](docs/kimi/KIMI-MV-AGENT-HANDOFF.md)**　|　**[致谢与授权 / Credits](CREDITS.md)**
 
 > [!WARNING]
 > **闪光警告 / PHOTOSENSITIVITY WARNING**
@@ -31,7 +31,7 @@ Mili《world.execute(me);》的 **娘化 Kimi（月之暗面 / Moonshot AI）** 
   - `alone-eye` / `cx-eye` / `cx-bust` / `cx-fall`：中段冷灰阶眼神特写与高潮段全幅三墨丝网版画、月相星盘光环及无脸剪影无限套娃坠落跨段呼应；
   - `out-formula`：代数字心曲线的月亮笔尖随进度从细残月盈满至满月。
 
-详细资产台账与 25 项逐镜审美修改记录见 [docs/kimi/KIMI-MV-AGENT-HANDOFF.md](docs/kimi/KIMI-MV-AGENT-HANDOFF.md) 与 [REPLICA.md](REPLICA.md)。
+详细资产台账与 25 项逐镜审美修改记录见 [docs/kimi/KIMI-MV-AGENT-HANDOFF.md](docs/kimi/KIMI-MV-AGENT-HANDOFF.md)。
 
 ### 仓库结构
 
