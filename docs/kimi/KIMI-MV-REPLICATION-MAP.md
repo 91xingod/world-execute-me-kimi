@@ -1,4 +1,7 @@
-# 原工程复刻 + Kimi 换角 · 替换映射与实施方案
+# 原工程复刻 + Kimi 换角 / 替换映射与实施方案（早期归档）
+
+> [!NOTE]
+> 本文档为项目启动初期的规划与映射方案（历史归档，保留供参考）。最终定稿视觉、资产与逐镜精修记录请以 [README.md](../../README.md) 与 [KIMI-MV-AGENT-HANDOFF.md](KIMI-MV-AGENT-HANDOFF.md) 为准。
 
 更新时间：2026-11-26
 
@@ -32,7 +35,7 @@ kimi-mv-replica/
   export/
   tools/
   data/
-  音頻&歌詞/
+  音频&歌词/
 ```
 
 原工程 `assets/character/` 只用于对照，不复制进新角色目录，避免把原 Claude 剪影误当成 Kimi。

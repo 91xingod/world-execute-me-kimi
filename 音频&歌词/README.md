@@ -1,27 +1,25 @@
-# 把你自己的歌曲與歌詞放在這裡 · Put your own song and lyrics here
+# 把你自己的歌曲与歌词放在这里 / Put your own song and lyrics here
 
 **[中文](#中文)** | **[English](#english)**
 
 ## 中文
 
-這個倉庫**不含** Mili《world.execute(me);》的音頻,也不含歌詞。兩樣都請自備,放進這個資料夾;git 會忽略這裡除了本說明以外的所有檔案。
+这个仓库**不含** Mili《world.execute(me);》的音频，也不含歌词。两样都请自备，放进这个文件夹；git 会忽略这里除了本说明以外的所有文件。
 
-| 檔案 | 預設檔名(`config.json → paths`) | 說明 |
+| 文件 | 默认文件名（`config.json → paths`） | 说明 |
 | --- | --- | --- |
-| 歌曲 | `Mili - world.execute (me) ;.wav` | 檔名不同就改 `config.json → paths.audio`。製作時用的是 44.1 kHz 的 wav;你的版本若開頭的空白長度不同,用 `config.json → timing.offset` 整體校正。 |
-| 歌詞 | `Mili - world.execute (me) ;.lrc` | 任何時間軸的 LRC,或沒有時間軸的純文字都可以;這個資料夾裡只有一個 `.lrc` / `.txt` 時,檔名不拘。 |
+| 歌曲 | `Mili - world.execute (me) ;.wav` | 文件名不同就改 `config.json → paths.audio`。制作时用的是 44.1 kHz 的 wav；你的版本若开头的空白长度不同，用 `config.json → timing.offset` 整体校正。 |
+| 歌词 | `Mili - world.execute (me) ;.lrc` | 任何时间轴的 LRC，或没有时间轴的纯文本都可以；这个文件夹里只有一个 `.lrc` / `.txt` 时，文件名不拘。 |
 
-歌詞檔只需要有同樣的詞、同樣的順序。它自己的時間軸和分行不會被採用:`tools/fill_lyrics.mjs` 會把你的詞填進倉庫裡的時間表
-(`data/lyric_timing.json`),生成只留在你本機的 `data/lyrics.json`。預覽、導出與分鏡表都會自動做這一步;想單獨看結果:
+歌词文件只需要有同样的词、同样的顺序。它自己的时间轴和分行不会被采用：`tools/fill_lyrics.mjs` 会把你的词填进仓库里的时间表（`data/lyric_timing.json`），生成只留在你本机的 `data/lyrics.json`。预览、导出与分镜表都会自动做这一步；想单独看结果：
 
 ```bash
 npm run lyrics
 ```
 
-它會告訴你有幾行與製作時的歌詞完全相同、哪些行被重新分行、你的檔案裡哪幾列不是片中的歌詞(署名、翻譯)而被略過;
-如果片中有某幾行在你的檔案裡找不到,它會列出行號與歌曲時間,並停下來。
+它会告诉你有几行与制作时的歌词完全相同、哪些行被重新分行、你的文件里哪几列不是片中的歌词（署名、翻译）而被略过；如果片中有某几行在你的文件里找不到，它会列出行号与歌曲时间，并停下来。
 
-沒有音檔時預覽仍然可以無聲播放(頁面下方的 `sound` 一行會說明原因);導出影片則一定需要音檔。
+没有音频文件时预览仍然可以无声播放（页面下方的 `sound` 一行会说明原因）；导出视频则一定需要音频文件。
 
 ## English
 

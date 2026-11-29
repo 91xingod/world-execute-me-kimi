@@ -1,4 +1,7 @@
-# kimi-mv-replica — 原工程复刻 + Kimi 换角
+# kimi-mv-replica — 早期制作与换角笔记（历史归档）
+
+> [!NOTE]
+> 本文档为项目早期开发阶段的原始工程笔记（历史归档，保留供参考）。其中部分早期方案（如 Kimi 蓝配色、早期侧脸占位图等）已在后续迭代中全面升级为紫灰主色板、全新三墨/全彩立绘与月相星盘等最终效果；最新定稿说明请以 [README.md](README.md) 与 [docs/kimi/KIMI-MV-AGENT-HANDOFF.md](docs/kimi/KIMI-MV-AGENT-HANDOFF.md) 为准。
 
 这份工程是 `world-execute-me-reference/world-execute-me-lyric-mv-main/` 的副本（原仓库未改动），
 按 `KIMI-MV-REPLICATION-MAP.md` 的路线做：**保留原片 14 段 87 镜的镜头、切点、歌词时间、动效、排版和叙事结构，
@@ -25,7 +28,7 @@
 | `src/scenes/overlay.js` | 片尾声明四行 | 非官方同人复刻；与 Moonshot AI / Mili / Nyankomint / 原作者无关；保留原仓库 MIT 与歌曲信息；说明角色图为 AI 生成 |
 
 **没改**：每一场场景文件（`src/scenes/*`）的构图、时序、动效、过渡、`cues`、`plates_*`；
-`data/`（音频特征、歌词时间）、`音頻&歌詞/`、`export/`、`tools/check_*.py`。
+`data/`（音频特征、歌词时间）、`音频&歌词/`、`export/`、`tools/check_*.py`。
 `05_chorus.js` 的 `c1-happy` 一个字没改——它通过 `art.region('f_reach','palm')` 拿掌心，靠的正是新 `regions.json`。
 
 ## 2. 角色资产（`assets/character-kimi/`）
@@ -120,7 +123,7 @@ bust 类 1086×1448，眼特写 1254×1254。这样场景里 `1086 / 1448` 的�
       assets/character-kimi/     8 张三墨资产 + regions.json + manifest.json + measured.json
       src/                       原工程代码（art.js / 品牌名 已改）
       export/                    原导出管线（Playwright + ffmpeg，未改）
-      data/ audio/ 音頻&歌詞/     原工程已验证的音频特征与歌词
+      data/ audio/ 音频&歌词/     原工程已验证的音频特征与歌词
       out/                       样片
       tools/replica/             Kimi 换角资产流水线（见其 README）
       docs/                      原工程文档（v4 的 PLAN.md 顶部加了复刻说明横幅）

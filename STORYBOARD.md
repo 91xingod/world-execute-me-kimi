@@ -11,33 +11,33 @@
 
 **含闪烁画面**：成片时间 2:33 – 3:17（歌曲时间 2:28–3:12）为高对比快切与强光。
 
-## 段落總表
+## 段落总表
 
-| 時間 | 段落 | 鏡頭數 | 平均鏡頭長 | 顏色狀態 |
+| 时间 | 段落 | 镜头数 | 平均镜头长 | 颜色状态 |
 | --- | --- | --- | --- | --- |
-| −0:05.00-0:00.00 | 0 片頭:閃光警告頁(歌曲開始之前) | 1 | 5.0 s | off |
-| 0:00.00-0:15.11 | 1 啟動 | 4 | 3.8 s | off |
-| 0:15.11-0:29.42 | 2 標題與第一個問題 | 4 | 3.6 s | off > on / on |
-| 0:29.42-0:44.65 | 3 主歌一:用數學回答 | 4 | 3.8 s | on |
-| 0:44.65-0:59.42 | 4 導歌一:設定被切換 | 4 | 3.7 s | on |
-| 0:59.42-1:14.19 | 5 副歌一:對話與四張版畫 | 8 | 1.8 s | on > warm |
-| 1:14.19-1:28.96 | 6 主歌二:三個名詞三張版畫,一張校樣 | 8 | 1.8 s | warm |
-| 1:28.96-1:43.73 | 7 導歌二:設定改的是她本人 | 7 | 2.1 s | warm |
-| 1:43.73-2:05.65 | 8 副歌二到空線程:她站在視窗旁,然後第一次睜眼 | 11 | 2.0 s | warm / warm > off / off |
-| 2:05.65-2:28.04 | 9 越界、第一個錯誤、擴散 | 9 | 2.5 s | off / off > error / error |
-| 2:28.04-2:39.11 | 10 EXECUTION:一台機器,十二圈 | 4 | 2.8 s | error |
-| 2:39.11-2:42.81 | 11 數數與最後一聲 | 7 | 0.5 s | error |
-| 2:42.81-2:57.57 | 12 最後副歌:四張版畫原位重印,但壞了 | 7 | 2.1 s | errWarm |
-| 2:57.57-3:12.34 | 13 LOVE 四句:課、測驗、公式、證明 | 4 | 3.7 s | errWarm |
-| 3:12.34-3:31.96 | 14 結尾:一則未讀的圖片訊息,逆向開機 | 5 | 3.9 s | errWarm > ash / ash > dead |
+| −0:05.00-0:00.00 | 0 片头:闪光警告页(歌曲开始之前) | 1 | 5.0 s | off |
+| 0:00.00-0:15.11 | 1 启动 | 4 | 3.8 s | off |
+| 0:15.11-0:29.42 | 2 标题与第一个问题 | 4 | 3.6 s | off > on / on |
+| 0:29.42-0:44.65 | 3 主歌一:用数学回答 | 4 | 3.8 s | on |
+| 0:44.65-0:59.42 | 4 导歌一:设定被切换 | 4 | 3.7 s | on |
+| 0:59.42-1:14.19 | 5 副歌一:对话与四张版画 | 8 | 1.8 s | on > warm |
+| 1:14.19-1:28.96 | 6 主歌二:三个名词三张版画,一张校样 | 8 | 1.8 s | warm |
+| 1:28.96-1:43.73 | 7 导歌二:设定改的是她本人 | 7 | 2.1 s | warm |
+| 1:43.73-2:05.65 | 8 副歌二到空线程:她站在视窗旁,然后第一次睁眼 | 11 | 2.0 s | warm / warm > off / off |
+| 2:05.65-2:28.04 | 9 越界、第一个错误、扩散 | 9 | 2.5 s | off / off > error / error |
+| 2:28.04-2:39.11 | 10 EXECUTION:一台机器,十二圈 | 4 | 2.8 s | error |
+| 2:39.11-2:42.81 | 11 数数与最后一声 | 7 | 0.5 s | error |
+| 2:42.81-2:57.57 | 12 最后副歌:四张版画原位重印,但坏了 | 7 | 2.1 s | errWarm |
+| 2:57.57-3:12.34 | 13 LOVE 四句:课、测验、公式、证明 | 4 | 3.7 s | errWarm |
+| 3:12.34-3:31.96 | 14 结尾:一则未读的图片讯息,逆向开机 | 5 | 3.9 s | errWarm > ash / ash > dead |
 
-## 逐鏡頭
+## 逐镜头
 
-節拍:130 BPM,第 0 拍在 0.344 s。「小節:拍」為剪輯點在節拍網格上的位置(小節從 0 起算,拍從 1 起算,x.5 為反拍)。
-歌詞行號對應 `data/lyrics.json`(從 1 起算);此表不含歌詞文字。轉場名稱見 `src/engine/transitions.js`,時長以拍計;
-`start` / `center` 表示轉場從剪輯點開始 / 跨在剪輯點上,未標示則在剪輯點結束。
+节拍:130 BPM,第 0 拍在 0.344 s。「小节:拍」为剪辑点在节拍网格上的位置(小节从 0 起算,拍从 1 起算,x.5 为反拍)。
+歌词行号对应 `data/lyrics.json`(从 1 起算);此表不含歌词文字。转场名称见 `src/engine/transitions.js`,时长以拍计;
+`start` / `center` 表示转场从剪辑点开始 / 跨在剪辑点上,未标示则在剪辑点结束。
 
-| 時間 | 小節:拍 | 鏡頭 id | 歌詞行 | 對話裡的時刻 | 構圖 | 顏色狀態 | 進入轉場 | 離開轉場 |
+| 时间 | 小节:拍 | 镜头 id | 歌词行 | 对话里的时刻 | 构图 | 颜色状态 | 进入转场 | 离开转场 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | −0:05.00-0:00.00 | 歌曲前 | `preroll` | - | Before the song and before the client is switched on: a compiler-style warning that the film contains flashing images and strong light, with the time range, then a countdown from three. It clears to the dark room the boot begins in. | a compiler warning, mono, left-aligned on the dark room; a three-second countdown under it | off | cut | cut |
 | 0:00.00-0:04.04 | 0:1 | `boot-power` | 1-3 | Power reaches the client: a hairline opens into the window, and its protection layer is switched on. | wide: dark room, the window opening from a hairline | off | cut | push, 0.5 拍 |
@@ -127,9 +127,9 @@
 | 3:23.42-3:25.73 | 110:1 | `down-power` | - | The protection layer is switched off and withdrawn, and the empty window closes towards the hairline it opened from. She was the first thing in this room; she is the last to leave it, as the window shuts. The composer stays where it is, on that line. | wide: dark room, the window closing to a hairline round the composer; the grey bust behind it, going with it | ash > dead | push, 0.5 拍 | cut |
 | 3:25.73-3:31.96 | 111:2 | `down-last` | 129 | Only the composer and its caret are left. The launch command stands there once more, hollow, with nothing loaded to run: its four syllables fill it block by block, as they filled the word of the loop; on the third it is entered and the spark flares as it did at the title, and goes out. The music stops and the power goes: the composer closes into the hairline, the hairline into a point, the point into black. | close on the composer: spark above, the last command below, hollow at first and filled in four blocks; then black | ash > dead | cut | 黑屏 |
 
-## 檢查
+## 检查
 
-- 歌詞覆蓋:全部 129 行都有對應鏡頭
-- 剪輯點對拍:所有剪輯點都落在拍 / 半拍 / 小節線上
-- 對話時刻:每個鏡頭都說明了它是對話裡的哪個時刻
-- 後備鏡頭:沒有後備鏡頭
+- 歌词覆盖:全部 129 行都有对应镜头
+- 剪辑点对拍:所有剪辑点都落在拍 / 半拍 / 小节线上
+- 对话时刻:每个镜头都说明了它是对话里的哪个时刻
+- 后备镜头:没有后备镜头

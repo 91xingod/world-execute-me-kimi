@@ -1,7 +1,7 @@
 {
   "name": "world-execute-me-kimi",
   "version": "1.0.0",
-  "description": "Unofficial Kimi (Moonshot AI) fan-made lyric MV for Mili - world.execute(me); (deterministic renderer)",
+  "description": "Unofficial Kimi (Moonshot AI) fan-made MV for Mili - world.execute(me); (deterministic renderer)",
   "author": "xingod",
   "private": true,
   "license": "MIT",

@@ -1,6 +1,6 @@
 # The song and its lyrics belong to Mili: bring your own, never commit them.
-/音頻&歌詞/*
-!/音頻&歌詞/README.md
+/音频&歌词/*
+!/音频&歌词/README.md
 *.wav
 *.flac
 *.mp3
@@ -19,7 +19,7 @@
 /.claude/
 
 # the maker's source pictures and older versions: not part of the repository
-/圖片/
+/图片/
 /backup/
 
 # local sharing helper

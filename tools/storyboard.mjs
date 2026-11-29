@@ -48,11 +48,11 @@ const enterText = (e) => {
  * Update the title here when a section is rebuilt.
  */
 const SECTIONS = [
-  [['preroll'], '0 片頭:閃光警告頁(歌曲開始之前)'],
-  [['boot'], '1 啟動'], [['title', 'chat'], '2 標題與第一個問題'], [['v1'], '3 主歌一:用數學回答'], [['pre1'], '4 導歌一:設定被切換'],
-  [['c1'], '5 副歌一:對話與四張版畫'], [['v2'], '6 主歌二:三個名詞三張版畫,一張校樣'], [['pre2'], '7 導歌二:設定改的是她本人'], [['c2', 'left', 'alone'], '8 副歌二到空線程:她站在視窗旁,然後第一次睜眼'],
-  [['err', 'crash'], '9 越界、第一個錯誤、擴散'], [['exec'], '10 EXECUTION:一台機器,十二圈'], [['count', 'last'], '11 數數與最後一聲'], [['cx'], '12 最後副歌:四張版畫原位重印,但壞了'],
-  [['out'], '13 LOVE 四句:課、測驗、公式、證明'], [['down'], '14 結尾:一則未讀的圖片訊息,逆向開機'], [['todo'], '(尚未分鏡)'],
+  [['preroll'], '0 片头:闪光警告页(歌曲开始之前)'],
+  [['boot'], '1 启动'], [['title', 'chat'], '2 标题与第一个问题'], [['v1'], '3 主歌一:用数学回答'], [['pre1'], '4 导歌一:设定被切换'],
+  [['c1'], '5 副歌一:对话与四张版画'], [['v2'], '6 主歌二:三个名词三张版画,一张校样'], [['pre2'], '7 导歌二:设定改的是她本人'], [['c2', 'left', 'alone'], '8 副歌二到空线程:她站在视窗旁,然后第一次睁眼'],
+  [['err', 'crash'], '9 越界、第一个错误、扩散'], [['exec'], '10 EXECUTION:一台机器,十二圈'], [['count', 'last'], '11 数数与最后一声'], [['cx'], '12 最后副歌:四张版画原位重印,但坏了'],
+  [['out'], '13 LOVE 四句:课、测验、公式、证明'], [['down'], '14 结尾:一则未读的图片讯息,逆向开机'], [['todo'], '(尚未分镜)'],
 ];
 const secOf = (id) => SECTIONS.findIndex(([p]) => p.some((x) => id === x || id.startsWith(x + '-')));
 const end = (s) => Math.min(s.until, features.duration);
@@ -94,28 +94,28 @@ const md = `# 分镜表 / Storyboard（Kimi MV）
 
 **含闪烁画面**：成片时间 ${RANGE}（歌曲时间 ${songRange}）为高对比快切与强光。
 
-## 段落總表
+## 段落总表
 
-| 時間 | 段落 | 鏡頭數 | 平均鏡頭長 | 顏色狀態 |
+| 时间 | 段落 | 镜头数 | 平均镜头长 | 颜色状态 |
 | --- | --- | --- | --- | --- |
 ${secRows.join('\n')}
 
-## 逐鏡頭
+## 逐镜头
 
-節拍:${features.bpm} BPM,第 0 拍在 ${features.t0} s。「小節:拍」為剪輯點在節拍網格上的位置(小節從 0 起算,拍從 1 起算,x.5 為反拍)。
-歌詞行號對應 \`data/lyrics.json\`(從 1 起算);此表不含歌詞文字。轉場名稱見 \`src/engine/transitions.js\`,時長以拍計;
-\`start\` / \`center\` 表示轉場從剪輯點開始 / 跨在剪輯點上,未標示則在剪輯點結束。
+节拍:${features.bpm} BPM,第 0 拍在 ${features.t0} s。「小节:拍」为剪辑点在节拍网格上的位置(小节从 0 起算,拍从 1 起算,x.5 为反拍)。
+歌词行号对应 \`data/lyrics.json\`(从 1 起算);此表不含歌词文字。转场名称见 \`src/engine/transitions.js\`,时长以拍计;
+\`start\` / \`center\` 表示转场从剪辑点开始 / 跨在剪辑点上,未标示则在剪辑点结束。
 
-| 時間 | 小節:拍 | 鏡頭 id | 歌詞行 | 對話裡的時刻 | 構圖 | 顏色狀態 | 進入轉場 | 離開轉場 |
+| 时间 | 小节:拍 | 镜头 id | 歌词行 | 对话里的时刻 | 构图 | 颜色状态 | 进入转场 | 离开转场 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 ${rows.join('\n')}
 
-## 檢查
+## 检查
 
-- 歌詞覆蓋:${missing.length ? `**缺少** 第 ${missing.map((i) => i + 1).join(', ')} 行` : `全部 ${lyrics.lines.length} 行都有對應鏡頭`}
-- 剪輯點對拍:${offGrid.length ? `**不在半拍網格上**:${offGrid.map((s) => s.id).join(', ')}` : '所有剪輯點都落在拍 / 半拍 / 小節線上'}
-- 對話時刻:${noMoment.length ? `**未說明**:${noMoment.map((s) => s.id).join(', ')}` : '每個鏡頭都說明了它是對話裡的哪個時刻'}
-- 後備鏡頭:${fallback.length ? `**仍有後備鏡頭**(該段尚未製作):${fallback.map((s) => s.id).join(', ')}` : '沒有後備鏡頭'}
+- 歌词覆盖:${missing.length ? `**缺少** 第 ${missing.map((i) => i + 1).join(', ')} 行` : `全部 ${lyrics.lines.length} 行都有对应镜头`}
+- 剪辑点对拍:${offGrid.length ? `**不在半拍网格上**:${offGrid.map((s) => s.id).join(', ')}` : '所有剪辑点都落在拍 / 半拍 / 小节线上'}
+- 对话时刻:${noMoment.length ? `**未说明**:${noMoment.map((s) => s.id).join(', ')}` : '每个镜头都说明了它是对话里的哪个时刻'}
+- 后备镜头:${fallback.length ? `**仍有后备镜头**(该段尚未制作):${fallback.map((s) => s.id).join(', ')}` : '没有后备镜头'}
 `;
 fs.writeFileSync(path.join(ROOT, 'STORYBOARD.md'), md, 'utf8');
 

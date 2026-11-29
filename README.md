@@ -1,13 +1,13 @@
-# world.execute(me); — Kimi 歌词 MV · Kimi Lyric MV
+# world.execute(me); — Kimi MV
 
-非官方二创同人作品 · an unofficial fan work by **xingod**
+非官方二创同人作品 / Unofficial Fan MV by **xingod**
 
 ![封面 / cover](docs/images/cover.jpg)
 
-**[中文](#中文)**　|　**[English](#english)**　|　**[分镜表 / Storyboard](STORYBOARD.md)**　|　**[制作说明 / Replica Notes](REPLICA.md)**　|　**[致谢与授权 / Credits](CREDITS.md)**
+**[中文](#中文)**　|　**[English](#english)**　|　**[分镜表 / Storyboard](STORYBOARD.md)**　|　**[制作归档 / Replica Notes](REPLICA.md)**　|　**[致谢与授权 / Credits](CREDITS.md)**
 
 > [!WARNING]
-> **闪光警告 · PHOTOSENSITIVITY WARNING**
+> **闪光警告 / PHOTOSENSITIVITY WARNING**
 >
 > 本片含有高对比的快速切换与强光（成片时间 <!-- flash-range -->2:33 – 3:17<!-- /flash-range -->），可能不适合光敏性癫痫患者或对闪光敏感的观众。
 > 成片在歌曲开始之前有 5 秒无声警告页（中英文），并在开机前 6.5 秒以界面提示再次提醒；公开分享成片时请务必在标题或简介中标明。
@@ -47,12 +47,12 @@ Mili《world.execute(me);》的 **娘化 Kimi（月之暗面 / Moonshot AI）** 
 
 ### 仓库里不含的文件：歌曲与歌词
 
-**本仓库不包含原曲音频，也不包含歌词文本**（版权归 Mili 及相关权利人所有）。本地预览或导出前请自备并放入 `音頻&歌詞/`（已被 `.gitignore` 忽略，详见 [音頻&歌詞/README.md](音頻&歌詞/README.md)）：
+**本仓库不包含原曲音频，也不包含歌词文本**（版权归 Mili 及相关权利人所有）。本地预览或导出前请自备并放入 `音频&歌词/`（已被 `.gitignore` 忽略，详见 [音频&歌词/README.md](音频&歌词/README.md)）：
 
 | 文件 | 默认路径（`config.json → paths`） | 说明 |
 | --- | --- | --- |
-| 原曲音频 | `音頻&歌詞/Mili - world.execute (me) ;.wav` | 自行准备的原曲音档；若片头静音长度不同可在 `config.json → timing.offset` 校准 |
-| 歌词文件 | `音頻&歌詞/Mili - world.execute (me) ;.lrc` | 任意时间轴的 `.lrc` 或纯文本，启动预览/导出时由 `tools/fill_lyrics.mjs` 自动写入本地 `data/lyrics.json` |
+| 原曲音频 | `音频&歌词/Mili - world.execute (me) ;.wav` | 自行准备的原曲音频文件；若片头静音长度不同可在 `config.json → timing.offset` 校准 |
+| 歌词文件 | `音频&歌词/Mili - world.execute (me) ;.lrc` | 任意时间轴的 `.lrc` 或纯文本，启动预览/导出时由 `tools/fill_lyrics.mjs` 自动写入本地 `data/lyrics.json` |
 
 ### 快速开始
 
@@ -91,7 +91,7 @@ python tools/check_flash.py out/world_execute_me_kimi_2k60.mp4
 
 ### Overview
 
-An unofficial **Kimi (Moonshot AI)** fan-made lyric MV renderer for Mili's *world.execute(me);*, adapted and rebuilt by **xingod** from the MIT-licensed deterministic rendering codebase [`Nyankomintsu/world-execute-me-lyric-mv`](https://github.com/Nyankomintsu/world-execute-me-lyric-mv):
+An unofficial **Kimi (Moonshot AI)** fan-made MV renderer for Mili's *world.execute(me);*, adapted and rebuilt by **xingod** from the MIT-licensed deterministic rendering codebase [`Nyankomintsu/world-execute-me-lyric-mv`](https://github.com/Nyankomintsu/world-execute-me-lyric-mv):
 
 - **Character & Palette**: Replaces all character silhouettes with 11 newly created Kimi illustrations (3-ink risograph plates + full-color artwork) and shifts the AI palette to Kimi's signature **lavender-grey** (`#9B94B8` / `#A79FC4`).
 - **Motif**: Replaces all asterisk motifs with **moon phases** (Moonshot / Dark Side of the Moon), including idle lunar cycles, moon-phase thinking indicators, an 8-phase orbiting lunar astrolabe halo in the climax, and a waxing crescent-to-full-moon pen tracing the algebraic heart curve.
@@ -99,7 +99,7 @@ An unofficial **Kimi (Moonshot AI)** fan-made lyric MV renderer for Mili's *worl
 
 ### Audio & Lyrics (Bring Your Own)
 
-Neither the song audio nor lyric text is included in this repository (all rights belong to Mili). Place your own `.wav` and `.lrc` into `音頻&歌詞/` (gitignored), then run:
+Neither the song audio nor lyric text is included in this repository (all rights belong to Mili). Place your own `.wav` and `.lrc` into `音频&歌词/` (gitignored), then run:
 
 ```bash
 npm install
